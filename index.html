@@ -11,26 +11,31 @@
     <script type="module" src="/src/scripts/site.js"></script>
   </head>
   <body>
-    <header class="site-nav">
-      <a class="site-mark" href="/" aria-label="Jiawen Lei overview">JL</a>
-      <nav aria-label="Portfolio sections">
-        <ul>
-          <li><a class="route-link" href="/about/">Personal Profile</a></li>
-          <li><a class="route-link" href="/experience/">Experience</a></li>
-          <li><a class="route-link" href="/education/">Education</a></li>
-          <li><a class="route-link" href="/credentials/">Credentials &amp; Growth</a></li>
-          <li><a class="route-link" href="/contact/">Contact</a></li>
-        </ul>
+    <main class="overview overview-page">
+      <nav class="overview-nav" aria-label="Portfolio overview">
+        <a href="/" class="overview-mark" aria-label="Jiawen Lei overview">JL / PORTFOLIO</a>
+        <a href="/contact/">Open to opportunities</a>
       </nav>
-    </header>
-    <main class="overview">
-      <section class="overview-intro" aria-labelledby="overview-title">
-        <p class="eyebrow">Data &amp; BI Professional</p>
-        <h1 id="overview-title">Data, made useful.</h1>
-        <p class="intro-copy">Jiawen Lei translates ambiguous questions into clear analysis, trusted reporting, and decisions that move work forward.</p>
-      </section>
-      <div class="trace-field" aria-hidden="true">
-        <span class="data-trace"></span>
+      <div class="signal-grid" aria-hidden="true"></div>
+      <span class="signal signal-one" aria-hidden="true"></span>
+      <span class="signal signal-two" aria-hidden="true"></span>
+      <span class="signal signal-three" aria-hidden="true"></span>
+      <span class="signal-node" aria-hidden="true"></span>
+      <span class="signal-node signal-node-two" aria-hidden="true"></span>
+      <div class="overview-main">
+        <section class="overview-intro" aria-labelledby="overview-title">
+          <p class="home-label">Jiawen Lei / <span>Data &amp; BI Professional</span></p>
+          <h1 id="overview-title"><span>Data,</span><span>made</span><span>useful.</span></h1>
+          <p class="intro-copy">A hybrid Data &amp; BI Professional who turns difficult business data into reporting, dashboards, and systems people can trust.</p>
+          <p class="overview-foot">Choose a path to explore below.</p>
+        </section>
+        <nav class="route-list" aria-label="Portfolio sections">
+          <a class="route-link" href="/about/"><span class="route-number">01</span><strong>Personal Profile</strong><span aria-hidden="true">&rarr;</span></a>
+          <a class="route-link" href="/experience/"><span class="route-number">02</span><strong>Experience</strong><span aria-hidden="true">&rarr;</span></a>
+          <a class="route-link" href="/education/"><span class="route-number">03</span><strong>Education</strong><span aria-hidden="true">&rarr;</span></a>
+          <a class="route-link" href="/credentials/"><span class="route-number">04</span><strong>Credentials &amp; Growth</strong><span aria-hidden="true">&rarr;</span></a>
+          <a class="route-link" href="/contact/"><span class="route-number">05</span><strong>Contact</strong><span aria-hidden="true">&rarr;</span></a>
+        </nav>
       </div>
     </main>
   </body>

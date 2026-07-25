@@ -11,6 +11,8 @@ test('home page presents the portfolio overview', async ({ page }) => {
 
 test('overview exposes all five portfolio routes', async ({ page }) => {
   await page.goto(`${siteBase}/`);
+  await expect(page.locator('.overview-main')).toBeVisible();
+  await expect(page.locator('.route-list')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Personal Profile' })).toHaveAttribute('href', `${siteBase}/about/`);
   await expect(page.getByRole('link', { name: 'Experience' })).toHaveAttribute('href', `${siteBase}/experience/`);
   await expect(page.getByRole('link', { name: 'Education' })).toHaveAttribute('href', `${siteBase}/education/`);
@@ -18,10 +20,16 @@ test('overview exposes all five portfolio routes', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', `${siteBase}/contact/`);
 });
 
-test('reduced motion disables animated traces', async ({ page }) => {
+test('overview restores the animated editorial signal field', async ({ page }) => {
+  await page.goto(`${siteBase}/`);
+  await expect(page.locator('.signal')).toHaveCount(3);
+  await expect(page.locator('.signal').first()).toHaveCSS('animation-name', 'travel');
+});
+
+test('reduced motion disables animated signals', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${siteBase}/`);
-  await expect(page.locator('.data-trace')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.signal').first()).toHaveCSS('animation-name', 'none');
 });
 
 test('profile displays the supplied headshot and cross-industry positioning', async ({ page }) => {
