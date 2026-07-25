@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const siteBase = '/leiwen1994.github.io';
+const siteBase = '';
 
 test('home page presents the portfolio overview', async ({ page }) => {
   await page.goto(`${siteBase}/`);
