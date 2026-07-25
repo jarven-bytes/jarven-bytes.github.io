@@ -33,8 +33,8 @@
 - Create: `.gitignore`
 
 **Interfaces:**
-- Consumes: Node.js 20+ and npm.
-- Produces: `npm run dev`, `npm run build`, and `npm test` commands; a Playwright server at `http://127.0.0.1:4173` for acceptance tests.
+- Consumes: Node.js 20+ and pnpm.
+- Produces: `pnpm dev`, `pnpm build`, and `pnpm test` commands; a Playwright server at `http://127.0.0.1:4173` for acceptance tests.
 
 - [ ] **Step 1: Write the failing route smoke test**
 
@@ -51,7 +51,7 @@ test('home page presents the portfolio overview', async ({ page }) => {
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `npm test -- --grep "home page presents"`
+Run: `pnpm test -- --grep "home page presents"`
 
 Expected: FAIL because `package.json`, the Vite server, and the home page do not exist.
 
@@ -59,6 +59,7 @@ Expected: FAIL because `package.json`, the Vite server, and the home page do not
 
 ```json
 {
+  "packageManager": "pnpm@10.14.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -82,7 +83,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   use: { baseURL: 'http://127.0.0.1:4173' },
-  webServer: { command: 'npm run dev -- --host 127.0.0.1 --port 4173', port: 4173 }
+  webServer: { command: 'pnpm dev --host 127.0.0.1 --port 4173', port: 4173 }
 });
 ```
 
@@ -114,14 +115,14 @@ Add `.gitignore` entries for `node_modules/`, `dist/`, `playwright-report/`, `te
 
 - [ ] **Step 4: Run the route smoke test again**
 
-Run: `npm install && npm test -- --grep "home page presents"`
+Run: `pnpm install && pnpm test -- --grep "home page presents"`
 
 Expected: FAIL because the root `index.html` has not yet been created.
 
 - [ ] **Step 5: Commit the tooling foundation**
 
 ```bash
-git add package.json package-lock.json vite.config.js playwright.config.js tests/portfolio.spec.js .gitignore
+git add package.json pnpm-lock.yaml vite.config.js playwright.config.js tests/portfolio.spec.js .gitignore
 git commit -m "chore: add static site tooling"
 ```
 
@@ -160,7 +161,7 @@ test('reduced motion disables animated traces', async ({ page }) => {
 
 - [ ] **Step 2: Run the navigation tests to verify they fail**
 
-Run: `npm test -- --grep "overview exposes|reduced motion"`
+Run: `pnpm test -- --grep "overview exposes|reduced motion"`
 
 Expected: FAIL because the route links and motion CSS are absent.
 
@@ -187,7 +188,7 @@ Build `index.html` as the overview-only landing page: name, primary label, anima
 
 - [ ] **Step 4: Run shared-shell tests**
 
-Run: `npm test -- --grep "home page presents|overview exposes|reduced motion"`
+Run: `pnpm test -- --grep "home page presents|overview exposes|reduced motion"`
 
 Expected: PASS.
 
@@ -229,7 +230,7 @@ test('experience page includes measurable career impact', async ({ page }) => {
 
 - [ ] **Step 2: Run the content tests to verify they fail**
 
-Run: `npm test -- --grep "profile displays|experience page includes"`
+Run: `pnpm test -- --grep "profile displays|experience page includes"`
 
 Expected: FAIL because the two page routes do not exist.
 
@@ -249,7 +250,7 @@ Use the resume-grounded accomplishments from the approved spec: 3M+ claim record
 
 - [ ] **Step 4: Run profile and experience tests**
 
-Run: `npm test -- --grep "profile displays|experience page includes"`
+Run: `pnpm test -- --grep "profile displays|experience page includes"`
 
 Expected: PASS.
 
@@ -289,7 +290,7 @@ test('credential titles link to their Oracle badge pages', async ({ page }) => {
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `npm test -- --grep "education presents|credential titles"`
+Run: `pnpm test -- --grep "education presents|credential titles"`
 
 Expected: FAIL because the two routes do not exist.
 
@@ -301,7 +302,7 @@ Create a Credentials & Growth page headed `Always building.` Include the two cur
 
 - [ ] **Step 4: Run education and credentials tests**
 
-Run: `npm test -- --grep "education presents|credential titles"`
+Run: `pnpm test -- --grep "education presents|credential titles"`
 
 Expected: PASS.
 
@@ -343,7 +344,7 @@ test('experience page is readable on mobile', async ({ page }) => {
 
 - [ ] **Step 2: Run the contact and mobile tests to verify they fail**
 
-Run: `npm test -- --grep "contact provides|experience page is readable"`
+Run: `pnpm test -- --grep "contact provides|experience page is readable"`
 
 Expected: FAIL because the contact route does not exist.
 
@@ -355,7 +356,7 @@ Add a mobile breakpoint that stacks editorial grids, keeps text inside its conta
 
 - [ ] **Step 4: Run contact and mobile tests**
 
-Run: `npm test -- --grep "contact provides|experience page is readable"`
+Run: `pnpm test -- --grep "contact provides|experience page is readable"`
 
 Expected: PASS.
 
@@ -375,7 +376,7 @@ git commit -m "feat: add accessible contact page"
 - Modify: `tests/portfolio.spec.js`
 
 **Interfaces:**
-- Consumes: `npm run build` and GitHub Pages deployment actions.
+- Consumes: `pnpm build` and GitHub Pages deployment actions.
 - Produces: a GitHub Actions workflow that deploys the Vite `dist` directory on pushes to `main`.
 
 - [ ] **Step 1: Write failing build and metadata checks**
@@ -392,7 +393,7 @@ test('all pages include a unique title and description', async ({ page }) => {
 
 - [ ] **Step 2: Run the final checks to verify current gaps**
 
-Run: `npm run build && npm test -- --grep "all pages include"`
+Run: `pnpm build && pnpm test -- --grep "all pages include"`
 
 Expected: FAIL until every page includes a description and the 404 page is created.
 
@@ -427,9 +428,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -447,7 +450,7 @@ jobs:
 
 - [ ] **Step 4: Run the release verification suite**
 
-Run: `npm run build && npm test`
+Run: `pnpm build && pnpm test`
 
 Expected: PASS with all routes, content, accessibility-facing links, reduced motion, mobile layout, and metadata checks green.
 
@@ -469,7 +472,7 @@ git commit -m "feat: prepare portfolio for GitHub Pages"
 
 - [ ] **Step 1: Verify the local release state**
 
-Run: `git status --short && npm run build && npm test`
+Run: `git status --short && pnpm build && pnpm test`
 
 Expected: no unexpected tracked changes, a successful build, and passing tests.
 
