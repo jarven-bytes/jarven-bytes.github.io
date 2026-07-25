@@ -47,3 +47,17 @@ test('credential titles link to their Oracle badge pages', async ({ page }) => {
   await expect(page.getByRole('link', { name: /MySQL 8.0 Database Developer/i })).toHaveAttribute('href', /F24D8200AF6C052D428D11E18FE1423ABADAD8794AFE595581607A8676061701/);
   await expect(page.getByRole('link', { name: /MySQL Implementation/i })).toHaveAttribute('href', /D369014F8FCE097E74C3E4BBAAD1CAEE30994E36CD1340667E6DFC386FC84B04/);
 });
+
+test('contact provides only email and LinkedIn icon actions', async ({ page }) => {
+  await page.goto('/contact/');
+  await expect(page.getByRole('link', { name: 'Email Jiawen Lei' })).toHaveAttribute('href', 'mailto:jarven.lei@gmail.com');
+  await expect(page.getByRole('link', { name: 'View Jiawen Lei on LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/jarven-lei-81b53223b/');
+  await expect(page.getByText(/download resume/i)).toHaveCount(0);
+});
+
+test('experience page is readable on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/experience/');
+  await expect(page.getByRole('heading', { name: 'BI Developer' })).toBeVisible();
+  await expect(page.locator('body')).not.toHaveCSS('overflow-x', 'scroll');
+});
