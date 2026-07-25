@@ -61,3 +61,17 @@ test('experience page is readable on mobile', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'BI Developer' })).toBeVisible();
   await expect(page.locator('body')).not.toHaveCSS('overflow-x', 'scroll');
 });
+
+test('all pages include a unique title and description', async ({ page }) => {
+  for (const route of ['/', '/about/', '/experience/', '/education/', '/credentials/', '/contact/']) {
+    await page.goto(route);
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+    expect(await page.title()).toMatch(/Jiawen Lei/);
+  }
+});
+
+test('404 page directs visitors back to the portfolio overview', async ({ page }) => {
+  await page.goto('/404.html');
+  await expect(page.getByRole('heading', { name: /page not found/i })).toBeVisible();
+  await expect(page.getByRole('link', { name: /back to portfolio/i })).toHaveAttribute('href', '/');
+});

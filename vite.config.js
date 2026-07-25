@@ -13,7 +13,8 @@ export default defineConfig({
         experience: resolve(root, 'experience/index.html'),
         education: resolve(root, 'education/index.html'),
         credentials: resolve(root, 'credentials/index.html'),
-        contact: resolve(root, 'contact/index.html')
+        contact: resolve(root, 'contact/index.html'),
+        notFound: resolve(root, '404.html')
       }
     }
   }
