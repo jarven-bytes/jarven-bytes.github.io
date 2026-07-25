@@ -1,0 +1,180 @@
+:root {
+  --ink: #16332a;
+  --paper: #f7f4ed;
+  --green: #0b5d48;
+  --coral: #e36952;
+  --line: #cad4cc;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; min-width: 320px; }
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+.site-nav {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1rem clamp(1.25rem, 4vw, 4rem);
+}
+
+.site-mark {
+  color: var(--green);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav .route-link {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+}
+
+.site-nav .route-link:hover { text-decoration-color: var(--coral); }
+
+.overview {
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 6rem);
+  margin: 0 auto;
+  max-width: 1200px;
+  min-height: calc(100vh - 65px);
+  padding: clamp(3rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem) 3rem;
+}
+
+.overview-intro { max-width: 760px; }
+
+.eyebrow {
+  color: var(--coral);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.5rem, 10vw, 8.75rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.9;
+  margin: 0;
+}
+
+.intro-copy {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.55;
+  margin: 2rem 0 0;
+  max-width: 42rem;
+}
+
+.trace-field {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(12, 1fr);
+  min-height: 180px;
+  overflow: hidden;
+  padding: 1rem 0;
+}
+
+.data-trace {
+  animation: trace-shift 5s ease-in-out infinite alternate;
+  border-top: 2px solid var(--green);
+  display: block;
+  grid-column: span 7;
+  position: relative;
+}
+
+.data-trace::before {
+  background: var(--coral);
+  border-radius: 50%;
+  content: "";
+  height: 0.7rem;
+  position: absolute;
+  right: 12%;
+  top: -0.42rem;
+  width: 0.7rem;
+}
+
+.data-trace:nth-child(2) { animation-delay: -1.5s; grid-column: 4 / span 8; }
+.data-trace:nth-child(3) { animation-delay: -3s; grid-column: 2 / span 5; }
+
+@keyframes trace-shift {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(5%); }
+}
+
+.route-list {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.route-list .route-link {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  color: var(--green);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+  min-height: 7rem;
+  padding: 1.25rem 1rem;
+  text-decoration: none;
+}
+
+.route-list .route-link:last-child { border-right: 0; }
+.route-list .route-link:hover { background: var(--green); color: var(--paper); }
+
+.page-enter { animation: page-enter 600ms ease-out both; }
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .site-nav { align-items: flex-start; flex-direction: column; }
+  .site-nav ul { justify-content: flex-start; }
+  .route-list { grid-template-columns: 1fr 1fr; }
+  .route-list .route-link { border-right: 1px solid var(--line); }
+  .route-list .route-link:nth-child(2n) { border-right: 0; }
+  .route-list .route-link:last-child { border-right: 0; grid-column: span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .data-trace { animation-name: none; }
+}
