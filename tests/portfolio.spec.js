@@ -63,11 +63,18 @@ test('experience page is readable on mobile', async ({ page }) => {
 });
 
 test('all pages include a unique title and description', async ({ page }) => {
-  for (const route of ['/', '/about/', '/experience/', '/education/', '/credentials/', '/contact/']) {
+  const routes = ['/', '/about/', '/experience/', '/education/', '/credentials/', '/contact/'];
+  const titles = [];
+
+  for (const route of routes) {
     await page.goto(route);
     await expect(page.locator('meta[name="description"]')).toHaveCount(1);
-    expect(await page.title()).toMatch(/Jiawen Lei/);
+    const title = await page.title();
+    expect(title).toMatch(/Jiawen Lei/);
+    titles.push(title);
   }
+
+  expect(new Set(titles).size).toBe(routes.length);
 });
 
 test('404 page directs visitors back to the portfolio overview', async ({ page }) => {
