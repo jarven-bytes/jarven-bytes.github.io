@@ -35,3 +35,15 @@ test('experience page includes measurable career impact', async ({ page }) => {
   await expect(page.getByText(/40%/)).toBeVisible();
   await expect(page.getByText(/1,000 downstream reports/i)).toBeVisible();
 });
+
+test('education presents the corrected MS graduation year', async ({ page }) => {
+  await page.goto('/education/');
+  await expect(page.getByText('McDaniel College / 2025')).toBeVisible();
+  await expect(page.getByText('University of Maryland at College Park / 2020')).toBeVisible();
+});
+
+test('credential titles link to their Oracle badge pages', async ({ page }) => {
+  await page.goto('/credentials/');
+  await expect(page.getByRole('link', { name: /MySQL 8.0 Database Developer/i })).toHaveAttribute('href', /F24D8200AF6C052D428D11E18FE1423ABADAD8794AFE595581607A8676061701/);
+  await expect(page.getByRole('link', { name: /MySQL Implementation/i })).toHaveAttribute('href', /D369014F8FCE097E74C3E4BBAAD1CAEE30994E36CD1340667E6DFC386FC84B04/);
+});
