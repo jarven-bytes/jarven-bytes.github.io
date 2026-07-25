@@ -17,6 +17,8 @@ body { margin: 0; min-width: 320px; overflow-x: clip; }
 
 a { color: inherit; overflow-wrap: anywhere; }
 
+img { height: auto; max-width: 100%; }
+
 a:focus-visible {
   outline: 3px solid var(--coral);
   outline-offset: 4px;
@@ -69,6 +71,8 @@ a:focus-visible {
 }
 
 .overview-intro { max-width: 760px; }
+
+.profile-photo { display: block; max-width: min(100%, 36rem); }
 
 .eyebrow {
   color: var(--coral);

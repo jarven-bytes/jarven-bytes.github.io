@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 const root = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
+  base: '/leiwen1994.github.io/',
   build: {
     rollupOptions: {
       input: {
