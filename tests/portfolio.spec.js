@@ -6,18 +6,25 @@ test('home page presents the portfolio overview', async ({ page }) => {
   await page.goto(`${siteBase}/`);
   await expect(page).toHaveTitle(/Jiawen Lei/i);
   await expect(page.getByRole('heading', { name: /data, made useful/i })).toBeVisible();
-  await expect(page.getByRole('link', { name: /experience/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Experience' })).toBeVisible();
 });
 
 test('overview exposes all five portfolio routes', async ({ page }) => {
   await page.goto(`${siteBase}/`);
-  await expect(page.locator('.overview-main')).toBeVisible();
-  await expect(page.locator('.route-list')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Personal Profile' })).toHaveAttribute('href', `${siteBase}/about/`);
-  await expect(page.getByRole('link', { name: 'Experience' })).toHaveAttribute('href', `${siteBase}/experience/`);
-  await expect(page.getByRole('link', { name: 'Education' })).toHaveAttribute('href', `${siteBase}/education/`);
-  await expect(page.getByRole('link', { name: 'Credentials & Growth' })).toHaveAttribute('href', `${siteBase}/credentials/`);
-  await expect(page.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', `${siteBase}/contact/`);
+  await expect(page.getByRole('button', { name: 'Personal profile' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Experience' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Education' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Licenses & certifications' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Contact' })).toBeVisible();
+});
+
+test('portfolio tabs preserve the detailed visual layout and profile photo', async ({ page }) => {
+  await page.goto(`${siteBase}/`);
+  await page.getByRole('button', { name: 'Personal profile' }).click();
+  await expect(page.locator('#about')).toHaveClass(/active/);
+  await expect(page.getByRole('img', { name: 'Jiawen Lei' })).toHaveAttribute('src', '/files/jiawen-lei-headshot.jpg');
+  await page.getByRole('button', { name: 'Back to overview' }).click();
+  await expect(page.locator('#home')).toHaveClass(/active/);
 });
 
 test('overview restores the animated editorial signal field', async ({ page }) => {
@@ -97,5 +104,5 @@ test('404 page directs visitors back to the portfolio overview', async ({ page }
 
 test('overview visibly positions Jiawen as a Data & BI Professional', async ({ page }) => {
   await page.goto(`${siteBase}/`);
-  await expect(page.getByText('Data & BI Professional', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Jiawen Lei \/ Data & BI Professional/)).toBeVisible();
 });
