@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Jiawen Lei portfolio">
+  <rect width="64" height="64" fill="#1f7753"/>
+  <path d="M16 14h8v27c0 5 2 7 7 7 3 0 6-1 9-4l4 6c-4 4-9 6-15 6-9 0-13-5-13-15V14Z" fill="#f7f8f5"/>
+  <path d="M37 14h11v7h-11zM37 27h11v7h-11zM37 40h11v7h-11z" fill="#de7057"/>
+</svg>
