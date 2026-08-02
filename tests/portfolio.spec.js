@@ -23,7 +23,7 @@ test('portfolio tabs preserve the detailed visual layout and profile photo', asy
   await page.getByRole('button', { name: 'Personal profile' }).click();
   await expect(page.locator('#about')).toHaveClass(/active/);
   await expect(page).toHaveURL(/#about$/);
-  await expect(page.getByRole('img', { name: 'Jiawen Lei' })).toHaveAttribute('src', '/files/jiawen-lei-headshot.jpg');
+  await expect(page.getByRole('img', { name: 'Jiawen Lei' })).toHaveAttribute('src', '/files/jiawen-lei-profile-portrait.png');
   await page.getByRole('button', { name: 'Back to overview' }).click();
   await expect(page.locator('#home')).toHaveClass(/active/);
   await expect(page).toHaveURL(/\/$/);
